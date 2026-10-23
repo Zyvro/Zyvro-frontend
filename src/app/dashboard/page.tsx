@@ -81,14 +81,14 @@ export default function DashboardPage() {
         )}
 
         <Link
-          href="/store?tab=workflows"
+          href="/store"
           className="flex items-center justify-between gap-4 rounded-xl border border-white/[0.08] bg-card px-5 py-4 transition-colors hover:border-white/20"
         >
           <div className="flex items-center gap-3">
             <Package className="h-5 w-5 text-muted-foreground" />
             <div>
               <div className="text-sm font-semibold">Browse the store</div>
-              <p className="text-xs text-muted-foreground">Workflows and nodes other people published. Copy one to get your own.</p>
+              <p className="text-xs text-muted-foreground">Workflows other people published. Copy one to get your own.</p>
             </div>
           </div>
           <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground" />

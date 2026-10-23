@@ -44,7 +44,7 @@ function NotShared() {
           The owner may have made it private, or the link may be mistyped.
         </p>
         <Link
-          href="/store?tab=workflows"
+          href="/store"
           className="mt-5 inline-flex items-center gap-2 text-sm text-primary underline underline-offset-2"
         >
           <Package className="h-4 w-4" /> Browse the store

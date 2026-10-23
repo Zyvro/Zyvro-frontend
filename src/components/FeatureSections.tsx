@@ -191,8 +191,8 @@ const FEATURES: Feature[] = [
     title: "Start from one that already ran.",
     body:
       "Workflows other people published, each shown as what went in and what came out — because a name and a description " +
-      "do not tell you whether it does what you want. Installing pulls the node packs it needs. They run on your machine, " +
-      "in the sandbox, and you can read the source before installing anything.",
+      "do not tell you whether it does what you want. Copy one into your account and it opens in the editor, " +
+      "ready to change and run on your own keys.",
     shot: { src: "/shots/store.png", alt: "The store: published workflows, each with its input and its result", width: 1440, height: 760 },
     link: { href: "/store", label: "Browse the store" },
     flip: true,

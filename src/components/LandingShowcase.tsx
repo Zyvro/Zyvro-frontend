@@ -2,8 +2,8 @@
 
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
-import type { StoreTemplate } from "@/lib/api"
-import { useStoreTemplates } from "@/lib/storeHooks"
+import type { WorkflowCard } from "@/lib/api"
+import { usePublicWorkflows } from "@/lib/hooks"
 import { WorkflowThumb, hasPreview } from "@/components/WorkflowThumb"
 import { cn } from "@/lib/utils"
 
@@ -12,16 +12,14 @@ import { cn } from "@/lib/utils"
 // store reads without an account, so a first-time visitor sees real work rather
 // than a mockup.
 //
-// It reads the store rather than a separate list of public workflows, because
-// there is one catalogue now. Two of them meant a visitor had to guess which
-// page to look at, and a workflow could be on one and not the other.
+// It reads the same list the store shows: the workflows people published here.
 
 const MAX_TILES = 6
 
-function Tile({ template }: { template: StoreTemplate }) {
+function Tile({ template }: { template: WorkflowCard }) {
   return (
     <Link
-      href="/store?tab=workflows"
+      href="/store"
       className="group flex flex-col overflow-hidden rounded-xl border border-white/[0.08] bg-card transition-colors hover:border-white/25"
     >
       <WorkflowThumb preview={template.preview} className="h-44" />
@@ -31,8 +29,8 @@ function Tile({ template }: { template: StoreTemplate }) {
           <p className="line-clamp-2 text-xs leading-relaxed text-muted-foreground">{template.description}</p>
         )}
         <div className="mt-auto flex items-center justify-between gap-2 pt-2 text-[11px] text-muted-foreground">
-          <span className="truncate">{template.publisher_name || "unknown"}</span>
-          <span className="shrink-0">{template.node_types?.length ?? 0} nodes</span>
+          <span className="truncate">{template.author_name || "unknown"}</span>
+          <span className="shrink-0">{template.node_count} nodes</span>
         </div>
       </div>
     </Link>
@@ -52,10 +50,10 @@ function TileSkeleton() {
 }
 
 export function LandingShowcase({ className }: { className?: string }) {
-  const { data, isLoading, isError } = useStoreTemplates()
+  const { data, isLoading, isError } = usePublicWorkflows()
   // A workflow that has never run has no thumbnail to show, so it is left out
   // rather than rendered as an empty frame.
-  const items = (data?.templates ?? []).filter((t) => hasPreview(t.preview)).slice(0, MAX_TILES)
+  const items = (data ?? []).filter((t) => hasPreview(t.preview)).slice(0, MAX_TILES)
 
   // A landing page has nothing useful to say about a failed fetch, and an empty
   // gallery is worse than none, so the section simply does not appear.
@@ -71,7 +69,7 @@ export function LandingShowcase({ className }: { className?: string }) {
           </p>
         </div>
         <Link
-          href="/store?tab=workflows"
+          href="/store"
           className="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
         >
           Browse all <ArrowRight className="h-4 w-4" />
@@ -81,7 +79,7 @@ export function LandingShowcase({ className }: { className?: string }) {
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {isLoading
           ? Array.from({ length: 3 }, (_, i) => <TileSkeleton key={i} />)
-          : items.map((t) => <Tile key={t.id || t.name} template={t} />)}
+          : items.map((t) => <Tile key={t.id} template={t} />)}
       </div>
     </section>
   )

@@ -69,7 +69,7 @@ function DialogBody({
         </Dialog.Close>
       </div>
       <Dialog.Description className="sr-only">
-        Share this workflow via a link, or publish it to Explore.
+        Share this workflow via a link, or publish it to the store.
       </Dialog.Description>
 
       <div className="flex gap-1 border-b border-white/[0.06] px-3 pt-3">
@@ -135,7 +135,7 @@ function ShareTab({ workflow }: { workflow: Workflow }) {
   return (
     <div className="space-y-4">
       <p className="text-xs leading-relaxed text-muted-foreground">
-        Anyone with this link can open an <b>unlisted</b> workflow, but it never shows up in Explore. Use this to send
+        Anyone with this link can open an <b>unlisted</b> workflow, but it never shows up in the store. Use this to send
         a work-in-progress to a friend without listing it publicly.
       </p>
 
@@ -235,7 +235,7 @@ function PublishTab({ workflow, onDone }: { workflow: Workflow; onDone: () => vo
   return (
     <div className="space-y-4">
       <p className="text-xs leading-relaxed text-muted-foreground">
-        Publishing lists this workflow on <b>Explore</b> for everyone to find and duplicate.
+        Publishing lists this workflow in the <b>store</b> for everyone to find and duplicate.
       </p>
 
       <div className="space-y-1.5">
@@ -312,9 +312,9 @@ function PublishTab({ workflow, onDone }: { workflow: Workflow; onDone: () => vo
           className="min-h-24 w-full rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2 text-sm leading-relaxed placeholder:text-muted-foreground/70 focus:border-primary/70 focus:outline-none focus:ring-2 focus:ring-primary/25"
           value={description}
           onChange={(e) => setDraft((d) => ({ ...d, description: e.target.value }))}
-          placeholder="What does this workflow do? This is what people see in Explore."
+          placeholder="What does this workflow do? This is what people see in the store."
         />
-        <p className="text-[11px] text-muted-foreground">Shown on the Explore card and the workflow&apos;s public page.</p>
+        <p className="text-[11px] text-muted-foreground">Shown on the store card and the workflow&apos;s public page.</p>
         <p className="text-[11px] text-muted-foreground">
           {describe.isPending
             ? "Writing…"
