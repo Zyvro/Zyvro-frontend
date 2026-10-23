@@ -84,8 +84,11 @@ export function useUpdateWorkflow() {
   return useMutation({
     mutationFn: ({ id, ...payload }: { id: string; name?: string; graph_json?: unknown; description?: string; visibility?: string }) =>
       api.updateWorkflow(id, payload),
-    onSuccess: (wf) => {
+    onSuccess: (wf, payload) => {
       qc.setQueryData(qk.workflow(wf.id), wf)
+      // Publier ou dépublier change la boutique : elle relit tout de suite au
+      // lieu d'attendre la fin de son cache.
+      if (payload.visibility !== undefined) void qc.invalidateQueries({ queryKey: qk.publicWorkflows() })
     },
   })
 }

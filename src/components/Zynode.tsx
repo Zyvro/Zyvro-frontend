@@ -17,8 +17,14 @@ import { VoxelCanvas, type VoxelFace } from "@/components/VoxelCanvas"
 // shares the same ring shape, the color encodes the port type.
 function InputHandles({ nodeType }: { nodeType: string }) {
   const kind = nodeKind(nodeType)
-  const handles = kind ? inputHandleIds(kind) : ["in"]
-  if (!kind || kind.inputs.length === 0) return null
+  // Un type que l'éditeur ne connaît plus (un nœud de pack, Read/Write File d'un
+  // ancien graphe) garde une entrée générique : sans elle, ses liens n'avaient
+  // plus où s'accrocher et disparaissaient de l'écran.
+  if (!kind) {
+    return <Handle type="target" position={Position.Left} id="in" className="react-flow__handle-port-any" style={{ top: 28 }} />
+  }
+  const handles = inputHandleIds(kind)
+  if (kind.inputs.length === 0) return null
 
   if (handles.length === 1) {
     const port = kind.inputs[0]

@@ -33,7 +33,7 @@ const nextConfig = {
   // elle a été en ligne, elle est dans des favoris et dans l'historique.
   // Permanente parce qu'elle ne reviendra pas.
   async redirects() {
-    return [{ source: "/explore", destination: "/store?tab=workflows", permanent: true }]
+    return [{ source: "/explore", destination: "/store", permanent: true }]
   },
 }
 
