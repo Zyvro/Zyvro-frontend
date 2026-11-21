@@ -193,6 +193,22 @@ export function useDeleteSecret() {
   })
 }
 
+export function useShots() {
+  return useQuery({
+    queryKey: qk.shots(),
+    queryFn: () => api.listShots(),
+    staleTime: 15 * 1000,
+  })
+}
+
+export function useDeleteShot() {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: (id: string) => api.deleteShot(id),
+    onSuccess: () => qc.invalidateQueries({ queryKey: qk.shots() }),
+  })
+}
+
 export function useApiKeys() {
   return useQuery({
     queryKey: qk.apiKeys(),

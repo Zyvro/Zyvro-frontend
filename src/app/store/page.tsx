@@ -6,9 +6,9 @@ import { pageSeo } from "@/lib/seo"
 // trouve : la coquille est serveur pour annoncer ce qu'elle contient, le
 // parcours reste client.
 export const metadata: Metadata = pageSeo({
-  title: "Store — workflows, node packs and agent plugins",
+  title: "Store — agent plugins for Zyvro Studio",
   description:
-    "Ready-made AI workflows, node packs and agent plugins for Zyvro. Copy a workflow into your account and run it on your own provider keys; install plugins from Zyvro Studio.",
+    "Agent plugins for Zyvro Studio: Markdown skills and prompts for the Studio agent, with no executable code. Read one here, install it from Zyvro Studio.",
   path: "/store",
 })
 

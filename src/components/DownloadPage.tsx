@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { ChevronRight, ExternalLink } from "lucide-react"
+import { ExternalLink } from "lucide-react"
 import { AppShot } from "@/components/brand/CanvasPreview"
 import { GithubMark } from "@/components/brand/icons"
 import { DownloadButtons, DownloadTable } from "@/components/DownloadButtons"
@@ -37,13 +37,13 @@ export async function DownloadPage({ focus }: { focus?: "mac" | "windows" }) {
           </Link>
           <nav className="flex items-center gap-2">
             <Link href="/store" className={cn(NAV_LINK, "hidden sm:inline-flex")}>
-              Store
+              Plugins
             </Link>
             <Link href="/login" className={cn(PILL_MUTED, "hidden sm:inline-flex")}>
               Log in
             </Link>
             <Link href="/signup" className={PILL_PRIMARY}>
-              Start building
+              Sign up
             </Link>
           </nav>
         </div>
@@ -162,20 +162,6 @@ export async function DownloadPage({ focus }: { focus?: "mac" | "windows" }) {
           </section>
         )}
 
-        <section className="mx-auto max-w-6xl px-6 pb-24">
-          <Link
-            href="/signup"
-            className="group flex items-center justify-between gap-4 rounded-2xl border border-white/[0.08] bg-card p-6 transition-colors hover:border-white/20"
-          >
-            <div>
-              <p className="font-medium">No install needed to try it</p>
-              <p className="mt-0.5 text-[13px] text-muted-foreground">
-                The same canvas runs in the browser, on your own keys.
-              </p>
-            </div>
-            <ChevronRight className="h-5 w-5 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-foreground" />
-          </Link>
-        </section>
       </main>
 
       <footer className="border-t border-white/[0.06] py-8 text-center text-xs text-muted-foreground">

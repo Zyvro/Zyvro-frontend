@@ -298,6 +298,9 @@ export const api = {
   deleteSecret: (provider: string) => request<{ ok: boolean }>(`/api/secrets/${provider}`, { method: "DELETE" }),
 
   listApiKeys: () => request<ApiKey[]>("/api/keys"),
+  // Les captures publiées depuis Studio, trente jours d'historique.
+  listShots: () => request<ShotList>("/api/shots"),
+  deleteShot: (id: string) => request<void>(`/api/shots/${encodeURIComponent(id)}`, { method: "DELETE" }),
   createApiKey: (name: string) =>
     request<ApiKey & { key: string }>("/api/keys", {
       method: "POST",
@@ -461,6 +464,27 @@ export type StoreTemplateDetail = {
   packs?: StorePack[]
   installable?: boolean
   problems?: { name: string; reason: string }[]
+}
+
+// Une capture publiée depuis l'icône de Studio : une image, ou un
+// enregistrement WebM avec, parfois, le même clip en GIF.
+export type Shot = {
+  id: string
+  url: string
+  mime: string
+  kind: "image" | "video"
+  size: number
+  gif_url?: string
+  gif_size?: number
+  created_at: string
+  expires_at: string
+}
+
+export type ShotList = {
+  captures: Shot[]
+  lifetime_days: number
+  used_bytes: number
+  capacity_bytes: number
 }
 
 // Agent plugins: no executable code, only actions (requests to the agent) and

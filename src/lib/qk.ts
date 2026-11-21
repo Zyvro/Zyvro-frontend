@@ -16,6 +16,7 @@ export const qk = {
   aiQuota: () => ["ai", "quota"] as const,
   secrets: () => ["secrets"] as const,
   apiKeys: () => ["apiKeys"] as const,
+  shots: () => ["shots"] as const,
   chats: () => ["chats"] as const,
   chat: (id: string) => ["chats", id] as const,
   admin: () => ["admin"] as const,

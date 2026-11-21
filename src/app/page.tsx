@@ -1,12 +1,10 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { ArrowRight } from "lucide-react"
 import { BUILT_IN_KINDS } from "@/lib/nodes"
 import { categoryMeta, nodeIcon } from "@/components/nodeIcons"
 import { AppleMark, WindowsMark } from "@/components/brand/icons"
 import { FeatureSections } from "@/components/FeatureSections"
-import { LandingShowcase } from "@/components/LandingShowcase"
-import { CTA_ICON, NAV_LINK, PILL_LARGE, PILL_MUTED, PILL_OUTLINE, PILL_PRIMARY } from "@/components/ui/cta"
+import { NAV_LINK, PILL_LARGE, PILL_MUTED, PILL_PRIMARY } from "@/components/ui/cta"
 import { pageSeo, SITE_CATEGORY, SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE } from "@/lib/seo"
 import { cn } from "@/lib/utils"
 
@@ -36,16 +34,13 @@ export default function HomePage() {
               hiérarchie. */}
           <nav className="flex items-center gap-2">
             <Link href="/store" className={cn(NAV_LINK, "hidden sm:inline-flex")}>
-              Store
-            </Link>
-            <Link href="/download" className={PILL_OUTLINE}>
-              Desktop
+              Plugins
             </Link>
             <Link href="/login" className={cn(PILL_MUTED, "hidden sm:inline-flex")}>
               Log in
             </Link>
-            <Link href="/signup" className={PILL_PRIMARY}>
-              Start building
+            <Link href="/download" className={PILL_PRIMARY}>
+              Download
             </Link>
           </nav>
         </div>
@@ -112,14 +107,11 @@ export default function HomePage() {
             terminal, your git and your own keys. Beside them, a canvas where you wire the workflows they can call.
           </p>
           <div className="mt-10 flex flex-col items-center justify-center gap-2.5 sm:flex-row sm:gap-3">
-            <Link href="/signup" className={cn(PILL_PRIMARY, PILL_LARGE, "w-full sm:w-auto")}>
-              Start building <ArrowRight className={CTA_ICON} />
-            </Link>
             {/* La plateforme est nommée dans le bouton : « macOS and Windows ·
                 free · runs on your own machine » en gris sous les deux boutons
                 était une note de bas de page pour une information qui décide
                 du clic. */}
-            <Link href="/download" className={cn(PILL_OUTLINE, PILL_LARGE, "w-full sm:w-auto")}>
+            <Link href="/download" className={cn(PILL_PRIMARY, PILL_LARGE, "w-full sm:w-auto")}>
               {/* Les deux marques comme un seul signe : un filet les sépare
                   au lieu d'un blanc, sinon on lit deux icônes hésitantes
                   plutôt que « les deux plateformes ». */}
@@ -136,8 +128,6 @@ export default function HomePage() {
         {/* Ce que fait le produit, montré. Avant : un héros, une vitrine et
             une grille de dix-sept cartes — une fiche technique. */}
         <FeatureSections />
-
-        <LandingShowcase className="pb-24 pt-28" />
 
         <section className="mx-auto max-w-6xl px-6 pb-24">
           <div className="mb-6 flex items-end justify-between">

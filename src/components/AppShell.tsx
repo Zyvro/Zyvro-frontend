@@ -2,12 +2,11 @@
 
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
-import {  KeyRound, LayoutGrid, LogOut, MessageSquare, Package, Settings, Shield } from "lucide-react"
-import { ChatDock } from "@/components/ChatDock"
+import { Images, LogOut, Puzzle, Settings, Shield } from "lucide-react"
 import { useLogout, useMe } from "@/lib/hooks"
 import { cn } from "@/lib/utils"
 
-// Shared chrome for the authenticated pages (dashboard, settings).
+// Shared chrome for the authenticated pages (captures, plugins, settings).
 export function AppShell({ children, wide }: { children: React.ReactNode; wide?: boolean }) {
   const router = useRouter()
   const pathname = usePathname()
@@ -16,13 +15,10 @@ export function AppShell({ children, wide }: { children: React.ReactNode; wide?:
   const initial = (me?.name || me?.email || "?").trim().charAt(0).toUpperCase()
 
   const nav = [
-    { href: "/dashboard", label: "Workflows", icon: LayoutGrid },
-    // Une seule entrée pour « ce que les autres ont publié ». Explore et la
-    // boutique listaient la même chose sous deux noms, et un visiteur devait
-    // deviner lequel des deux regarder.
-    { href: "/store", label: "Store", icon: Package },
-    { href: "/chat", label: "Chat", icon: MessageSquare },
-    { href: "/providers", label: "Providers", icon: KeyRound },
+    // Le site ne sert plus qu'à retrouver ses captures et télécharger Studio
+    // (21/11/2026) : workflows, chat et providers vivent dans Studio seul.
+    { href: "/dashboard", label: "Captures", icon: Images },
+    { href: "/store", label: "Plugins", icon: Puzzle },
     { href: "/settings", label: "Settings", icon: Settings },
     ...(me?.is_admin ? [{ href: "/admin", label: "Admin", icon: Shield }] : []),
   ]
@@ -72,7 +68,6 @@ export function AppShell({ children, wide }: { children: React.ReactNode; wide?:
         </div>
       </header>
       <main className={cn("mx-auto px-6 py-10", wide ? "max-w-6xl" : "max-w-3xl")}>{children}</main>
-      <ChatDock />
     </div>
   )
 }

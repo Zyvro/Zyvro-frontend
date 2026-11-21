@@ -1,9 +1,8 @@
 "use client"
 
 import { useState } from "react"
-import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { ArrowRight, KeyRound, Plug, ShieldCheck } from "lucide-react"
+import { KeyRound, Plug, ShieldCheck } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { useApiKeys, useCreateApiKey, useMe, useRenameApiKey, useRevokeApiKey } from "@/lib/hooks"
@@ -200,23 +199,8 @@ export default function SettingsPage() {
             <h1 className="text-2xl font-semibold tracking-tight">Access &amp; credentials</h1>
           </div>
           <p className="text-sm text-muted-foreground mt-1">
-            Manage provider keys, API keys, and MCP access for your account.
+            API keys for your account. Zyvro Studio uses one to publish your captures.
           </p>
-        </section>
-
-        <section className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/[0.08] bg-card p-5">
-          <div>
-            <div className="text-sm font-semibold">Model provider keys</div>
-            <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-              The accounts your workflows run on — Google, Claude, OpenAI, Ollama — now have their own page.
-            </p>
-          </div>
-          <Link
-            href="/providers"
-            className="inline-flex items-center gap-1.5 whitespace-nowrap text-sm text-muted-foreground transition-colors hover:text-foreground"
-          >
-            Open Providers <ArrowRight className="h-4 w-4" />
-          </Link>
         </section>
 
         <ApiKeysSection />
