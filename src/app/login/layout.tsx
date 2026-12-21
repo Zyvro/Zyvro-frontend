@@ -7,7 +7,7 @@ import { pageSeo } from "@/lib/seo"
 export const metadata: Metadata = pageSeo({
   title: "Log in",
   description:
-    "Sign in to Zyvro and run your workflows on your own provider keys.",
+    "Sign in to Zyvro to find the captures you shared from Studio.",
   path: "/login",
   noIndex: true,
 })

@@ -8,7 +8,7 @@ export default function LoginPage() {
   return (
     <AuthCard
       title="Welcome back"
-      subtitle="Log in to open your workflows."
+      subtitle="Log in to find your captures."
       footer={
         <>
           No account?{" "}

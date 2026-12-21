@@ -25,10 +25,10 @@ export function AppShot({ className }: { className?: string }) {
       <div className="overflow-hidden rounded-xl border border-white/[0.09] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9)] ring-1 ring-inset ring-white/[0.04]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/brand/studio.jpg"
-          alt="Zyvro Studio: a workflow open on the canvas, the file tree on the left and the agent panel on the right"
-          width={1800}
-          height={1119}
+          src="/shots/mode-dev.webp"
+          alt="Zyvro Studio: three projects open as tabs, a file in the editor and Codex running in the panel beside it"
+          width={2160}
+          height={1350}
           className="block w-full"
         />
       </div>

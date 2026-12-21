@@ -5,7 +5,7 @@ import { pageSeo } from "@/lib/seo"
 export const metadata: Metadata = pageSeo({
   title: "Download Zyvro Studio for macOS",
   description:
-    "Zyvro Studio for macOS, Apple Silicon and Intel. Workflows beside your code, on your own keys.",
+    "Zyvro Studio for macOS, Apple Silicon and Intel: your agents, every project, one window.",
   path: "/download/mac",
 })
 

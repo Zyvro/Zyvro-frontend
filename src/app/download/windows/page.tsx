@@ -5,7 +5,7 @@ import { pageSeo } from "@/lib/seo"
 export const metadata: Metadata = pageSeo({
   title: "Download Zyvro Studio for Windows",
   description:
-    "Zyvro Studio for Windows. Workflows beside your code, on your own keys.",
+    "Zyvro Studio for Windows: your agents, every project, one window.",
   path: "/download/windows",
 })
 

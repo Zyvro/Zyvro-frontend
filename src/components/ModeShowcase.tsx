@@ -4,23 +4,17 @@ import { useState } from "react"
 import { Code2, Sparkles } from "lucide-react"
 import { cn } from "@/lib/utils"
 
-// « On ne voit pas que c'est aussi un IDE. »
+// La fenêtre entière, dans ses deux dispositions.
 //
-// La page montrait le canvas, les modèles, l'agent, le store — et jamais la
-// fenêtre entière. Or ce qu'on télécharge est un éditeur : les fichiers, un
-// shell, git, et le canvas dans la même fenêtre. Sans cette section, quelqu'un
-// qui arrive croit installer un éditeur de graphes.
+// Ce n'est pas un réglage cosmétique : en Dev on écrit le code et les agents
+// sont à côté, dans le panneau Shell + Agents ; en AI le panneau prend toute la
+// fenêtre, jusqu'à ce qu'on ouvre un fichier. Le sélecteur ici est le même que
+// celui de l'application, au même endroit de l'image.
 //
-// Et il y a deux dispositions, qui ne sont pas un réglage cosmétique : en Dev
-// on écrit le code et l'agent est un deuxième avis à côté ; en AI l'agent
-// occupe le milieu et il n'y a pas de shell. Le sélecteur ici est le même que
-// celui de l'application, au même endroit de l'image — on voit ce qu'on
-// obtiendra en cliquant sur le vrai.
-//
-// Deux captures réelles, prises dans l'application, sur un projet où l'agent a
-// vraiment exécuté un workflow. Les légendes sont les infobulles du sélecteur
-// de l'application, mot pour mot : deux textes qui disent la même chose de deux
-// façons finiraient par ne plus la dire pareil.
+// Captures refaites le 21/12/2026 (alpha.109) : trois projets ouverts en
+// onglets, claude et codex lancés tels quels — leur propre interface, rien
+// par-dessus — sur une question en lecture seule. Les légendes reprennent
+// celles du README de Studio.
 
 type ModeKey = "dev" | "ai"
 
@@ -35,20 +29,20 @@ const MODES: {
     key: "dev",
     label: "Dev",
     icon: Code2,
-    caption: "Editor, shell underneath, agent beside.",
+    caption: "The code in the middle, the agents beside it — each in its own tab, in its own interface.",
     shot: {
-      src: "/shots/mode-dev.png",
-      alt: "Dev mode: the file tree and this project's workflows on the left, a file open in the editor, a shell underneath, the agent panel on the right",
+      src: "/shots/mode-dev.webp",
+      alt: "Dev mode: three projects open as tabs, the file tree and agent sessions on the left, a file in the editor, Codex running in the Shell + Agents panel on the right",
     },
   },
   {
     key: "ai",
     label: "AI",
     icon: Sparkles,
-    caption: "The agent takes the middle. No shell, nothing open — until you open a file, and then it moves to the right.",
+    caption: "The agents take the whole window — until you open a file, and then they step aside.",
     shot: {
-      src: "/shots/mode-ai.png",
-      alt: "AI mode: the agent fills the window, having just run one of the project's workflows and reported what it returned",
+      src: "/shots/mode-ai.webp",
+      alt: "AI mode: Claude Code fills the window, in its own interface, having just summarised how a page is built",
     },
   },
 ]
@@ -59,15 +53,15 @@ export function ModeShowcase({ className }: { className?: string }) {
 
   return (
     <section className={cn("mx-auto max-w-6xl px-6 text-center", className)}>
-      <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-primary/90">The editor</p>
+      <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-primary/90">The window</p>
       <h2 className="mx-auto mt-4 max-w-3xl text-3xl font-semibold leading-[1.12] tracking-tight sm:text-[2.75rem]">
-        It is an IDE.
+        It is an ADE.
         <br />
-        <span className="text-muted-foreground">It just knows what your workflows are.</span>
+        <span className="text-muted-foreground">The agents are the work surface.</span>
       </h2>
       <p className="mx-auto mt-5 max-w-2xl text-[15px] leading-relaxed text-muted-foreground">
-        Your files, a real shell, git, and the canvas in the same window. One switch changes who the window is for: write
-        the code yourself, or ask for it. Nothing else moves — the same project, the same workflows, the same models.
+        Your files, an editor, git and real shells — and in them, the agents you already pay for, running as themselves.
+        One switch changes who the window is for: write the code yourself, or ask for it.
       </p>
 
       {/* Le même sélecteur que dans l'application, à la même place sur l'image

@@ -7,7 +7,7 @@ import { pageSeo } from "@/lib/seo"
 export const metadata: Metadata = pageSeo({
   title: "Create an account",
   description:
-    "Start building AI workflows on a canvas. Free, on your own provider keys — no card, no credits to buy.",
+    "A free Zyvro account: share captures from Studio and keep them 30 days, and publish agent plugins.",
   path: "/signup",
 })
 

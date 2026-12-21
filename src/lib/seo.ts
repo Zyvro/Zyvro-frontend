@@ -22,10 +22,12 @@ export const SITE_TAGLINE = "More than prompts"
 // alors qu'il porte aussi un shell, git, un navigateur et le canvas.
 export const SITE_CATEGORY = "Agent Development Environment"
 
+// Réécrite le 21/12/2026 avec le site : plus d'« IDE » ni de canvas, les
+// arguments de Jeremy dans son ordre.
 export const SITE_DESCRIPTION =
-  "An IDE built around the agent, not beside it. Claude Code, Codex and Qwen run inside the window, on your " +
-  "machine, with your files, your terminal, your git and your own provider keys — beside a canvas where you " +
-  "wire the text, image and vision workflows they can call."
+  "An open-source Agent Development Environment. Claude Code, Codex, Gemini, Qwen and the other agent CLIs " +
+  "run exactly as they are, on your own subscriptions, with every project in one window — and Home Assistant " +
+  "or any MCP client can drive them."
 
 // L'origine publique. Gravée à la compilation comme celle de l'API, et pour la
 // même raison : une URL absolue est obligatoire dans une balise Open Graph, et

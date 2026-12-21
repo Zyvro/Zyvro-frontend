@@ -71,7 +71,7 @@ export async function DownloadPage({ focus }: { focus?: "mac" | "windows" }) {
             </h1>
 
             <p className="mx-auto mt-5 max-w-lg text-[15px] leading-relaxed text-muted-foreground lg:mx-0">
-              The canvas from the web app, in a desktop workspace beside the code it acts on — free, and open source.
+              The agents you already use — Claude Code, Codex, Gemini, Qwen and more — in one window, beside your code. Free, and open source.
             </p>
 
             <div className="mt-9">
@@ -95,13 +95,13 @@ export async function DownloadPage({ focus }: { focus?: "mac" | "windows" }) {
                   What you get
                 </h2>
                 <ul className="mt-4 space-y-3 text-[13px] leading-relaxed text-muted-foreground">
-                  <li>Workflows as files under <code className="text-foreground">.zyvro/</code>, versioned with your code.</li>
                   <li>
-                    Your <code className="text-foreground">claude</code> or <code className="text-foreground">codex</code>{" "}
-                    CLI drives text nodes — a subscription works, with no key to paste.
+                    Your <code className="text-foreground">claude</code>, <code className="text-foreground">codex</code>{" "}
+                    or twenty other agent CLIs, run as they are — your subscription, no key to paste.
                   </li>
-                  <li>Ollama, LM Studio or any OpenAI-compatible server on your machine, for text, vision and images.</li>
-                  <li>A file tree, an editor, a terminal, source control and an agent panel, around the same canvas.</li>
+                  <li>Every project in the same window, each with its files, shells and agent sessions.</li>
+                  <li>A browser your agents can drive, and Home Assistant or any MCP client to steer them.</li>
+                  <li>A file tree, an editor, git, and a capture tool whose shared links are kept 30 days.</li>
                 </ul>
               </div>
 
@@ -110,14 +110,14 @@ export async function DownloadPage({ focus }: { focus?: "mac" | "windows" }) {
                   Before you open it
                 </h2>
                 <p className="mt-4 text-[13px] leading-relaxed text-muted-foreground">
-                  The build is not signed yet. macOS says the developer cannot be verified — right-click the app and
-                  choose <span className="text-foreground">Open</span>. Windows shows &ldquo;Windows protected your
-                  PC&rdquo; — choose <span className="text-foreground">More info</span>, then{" "}
+                  The Mac app is signed and notarized by Apple: it opens like any other. The Windows build is not
+                  signed yet, so Windows shows &ldquo;Windows protected your PC&rdquo; — choose{" "}
+                  <span className="text-foreground">More info</span>, then{" "}
                   <span className="text-foreground">Run anyway</span>.
                 </p>
                 <p className="mt-3 text-[13px] leading-relaxed text-muted-foreground">
-                  Both warnings are accurate: neither platform can tell you this came from us. Comparing the SHA-256
-                  below is the only check there is until the certificates are in place.
+                  That warning is accurate: Windows cannot tell you this came from us. Comparing the SHA-256 below is
+                  the check there is until the certificate is in place. Once installed, the app updates itself.
                 </p>
               </div>
 

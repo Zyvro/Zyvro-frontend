@@ -1,191 +1,133 @@
 import Link from "next/link"
-import { ArrowRight } from "lucide-react"
+import {
+  ArrowRight,
+  Camera,
+  Code2,
+  Layers,
+  MousePointerClick,
+  RadioTower,
+  Sparkles,
+} from "lucide-react"
+import { GithubMark } from "@/components/brand/icons"
 import { ModeShowcase } from "@/components/ModeShowcase"
+import { PILL_OUTLINE, PILL_PRIMARY, PILL_LARGE } from "@/components/ui/cta"
+import { SOURCE_URL } from "@/lib/releases"
 import { cn } from "@/lib/utils"
 
 // Ce que fait le produit, montré plutôt que listé.
 //
-// La page enchaînait un héros, une vitrine vide et une grille de dix-sept
-// cartes identiques : une fiche technique, pas une page produit. Quelqu'un qui
-// arrive ne sait pas ce qu'est un nœud `mergeText`, mais il reconnaît un
-// éditeur, un panneau de contrôle de version, une liste de modèles.
+// Refait le 21/12/2026. La page de septembre montrait onze sections — le
+// canvas, la palette des nœuds, les modèles locaux, la complétion, la
+// recherche, git, les devtools… — prises sur une version de Studio qui
+// n'existe plus : les workflows en sont partis en octobre, la colonne de chat
+// est devenue « Shell + Agents ». Jeremy : « supprimer les parties […] faire
+// de nouvelles captures car c'est plus du tout pareil ».
 //
-// Donc : une idée par section, une vraie capture de l'application à côté, et
-// rien d'autre. Les captures sont prises avec l'outil de l'app elle-même, qui
-// cadre sur le bord exact d'un panneau — c'est ce qui fait qu'elles ont l'air
-// d'avoir été choisies plutôt que découpées.
+// Donc six arguments, les siens, en une grille qu'on lit d'un regard ; puis
+// les deux dispositions de la fenêtre ; puis seulement ce qui mérite une image
+// à soi : le navigateur, le pilotage à distance, la capture. Tout le reste
+// (éditeur, git, recherche) est ce qu'on attend d'un environnement de
+// développement, et le dire ne convainc personne.
+//
+// Les captures viennent d'une vraie session : trois projets ouverts, claude et
+// codex lancés sur une question en lecture seule. Le navigateur intégré est un
+// <webview>, que la capture de la page hôte ne voit pas : son image est prise
+// à part et posée à sa place.
+
+const ARGUMENTS: { icon: React.ComponentType<{ className?: string }>; title: string; body: string }[] = [
+  {
+    icon: GithubIcon,
+    title: "Open source",
+    body: "Every line is on GitHub. Fork it, change the editor, ship your own version — nothing is hidden behind a build step.",
+  },
+  {
+    icon: Layers,
+    title: "No layer on top",
+    body: "Each agent is its own CLI in its own interface, signed in with your own subscription. Zyvro passes it flags; it never wraps it.",
+  },
+  {
+    icon: Sparkles,
+    title: "Simple",
+    body: "Open a folder, pick an agent, type. No key to paste, no config file to learn, no account needed to start.",
+  },
+  {
+    icon: Code2,
+    title: "Every project, one window",
+    body: "Projects open as tabs, each with its files, shells and agents. Switching from one to the other stops nothing.",
+  },
+  {
+    icon: RadioTower,
+    title: "Driven from elsewhere",
+    body: "From any MCP client or from Home Assistant: open a project, start an agent, send it a prompt, read what it answered.",
+  },
+  {
+    icon: Camera,
+    title: "Captures, kept 30 days",
+    body: "Click the camera, then a panel. Share uploads it and copies a link, stored free for thirty days.",
+  },
+]
+
+// La marque GitHub dans la forme d'une icône lucide : la grille les affiche
+// toutes de la même façon.
+function GithubIcon({ className }: { className?: string }) {
+  return <GithubMark className={className} />
+}
 
 type Feature = {
   eyebrow: string
   title: string
   body: string
   shot: { src: string; alt: string; width: number; height: number }
-  /** Une capture prise dans un panneau étroit : l'agrandir la rend molle.
-   *  Elle reste à sa taille et se centre. */
+  /** Une capture prise serrée sur un dialogue : l'agrandir la rend molle.
+   *  Elle reste à sa densité et se centre. */
   narrow?: boolean
-  /** L'image à droite plutôt qu'à gauche. On alterne, sinon la page défile en
-   *  colonne et rien n'accroche l'œil. */
+  /** L'image à droite plutôt qu'à gauche. */
   flip?: boolean
-  /** Toute la largeur, titre au-dessus.
-   *
-   *  Pour ce qui ne se lit pas en demi-page : une fenêtre entière, un terminal.
-   *  Réduite à 500 points, une capture de l'IDE devient une vignette grise —
-   *  on voit qu'il y a quelque chose, on ne voit pas quoi. */
+  /** Toute la largeur, titre au-dessus : une fenêtre entière ne se lit pas
+   *  en demi-page. */
   wide?: boolean
-  link?: { href: string; label: string }
 }
 
-const FEATURES: Feature[] = [
-  {
-    eyebrow: "Your own models",
-    title: "Nothing has to leave your machine.",
-    body:
-      "Ollama on this computer, LM Studio, or any server speaking the OpenAI API — an address and a model, no key to paste. " +
-      "The list of models comes from the server itself, because what is installed is your business. It is also the only way " +
-      "to ask a question about an image without the image going anywhere.",
-    shot: { src: "/shots/models.png", alt: "Choosing a local model: an address, and the models the server reports", width: 960, height: 1326 },
-    flip: true,
+const BROWSER: Feature = {
+  eyebrow: "The browser",
+  title: "A browser your agents can drive.",
+  body:
+    "A Chromium page inside the window, in a session of its own. An agent opens it, reads it, clicks, types and " +
+    "takes a picture of what it did — in view, or headless while you keep working. Import your sign-ins from " +
+    "Chrome, Brave or Arc, or a password export: the agent can log in where you are, and never sees a password.",
+  shot: {
+    src: "/shots/browser.webp",
+    alt: "A GitHub page open in Studio's own browser, listed in the sidebar, with a codex session beside it",
+    width: 2160,
+    height: 1350,
   },
-  {
-    eyebrow: "The agent",
-    title: "Your subscription, not another bill.",
-    body:
-      "The panel runs the claude or codex CLI already signed in on your machine, in your project folder. A ChatGPT or Claude " +
-      "subscription drives a workflow with no API key — Zyvro never sees a token. It holds this project's tools, so it can " +
-      "list your workflows, read a graph, run one and read what came back.",
-    shot: { src: "/shots/agent.png", alt: "The agent panel, running the CLI installed on this machine", width: 720, height: 1664 },
+  wide: true,
+}
+
+const CAPTURE: Feature = {
+  eyebrow: "Screenshots",
+  title: "Show someone what you are looking at.",
+  body:
+    "Click the camera, then the panel you mean: the app knows where its panels are, so the image stops on their " +
+    "edges. Download keeps it on this machine. Share uploads it to your Zyvro account and copies a link — free, " +
+    "kept for thirty days, and listed on zyv.ro where you can delete it sooner.",
+  shot: {
+    src: "/shots/capture.webp",
+    alt: "The capture dialog: a codex session cropped to its panel, with Download and Share a link",
+    width: 1200,
+    height: 1300,
   },
-  {
-    eyebrow: "Permissions",
-    title: "You decide what it may do.",
-    body:
-      "Per conversation, next to what you are about to ask. Workspace, and it works in the project without asking. Ask, " +
-      "and every action arrives with its command or its path, to allow or deny. Read only, and it looks without touching. " +
-      "YOLO, if you mean it.",
-    shot: {
-      src: "/shots/permissions.png",
-      alt: "The four permission levels in the agent composer: Workspace, Ask, Read only, YOLO",
-      width: 760,
-      height: 640,
-    },
-    narrow: true,
-    flip: true,
-  },
-  {
-    eyebrow: "Agent tools",
-    title: "Every shell hands over the project.",
-    body:
-      "Open a terminal and it already knows where this project's engine listens and what opens it: the addresses, the " +
-      "tokens, a ready-made mcp.json for any client, and a zyvro-mcp command that starts claude or codex already wired in. " +
-      "The port and the token change at every start — nobody should have to go looking for them.",
-    shot: {
-      src: "/shots/mcp-shell.png",
-      alt: "A shell in the IDE listing the project's MCP servers, their addresses and the config file",
-      width: 1520,
-      height: 450,
-    },
-    wide: true,
-  },
-  {
-    eyebrow: "The browser",
-    title: "It has its own. Yours keeps its tabs.",
-    body:
-      "A page inside the IDE, in a session of its own. An agent opens it, reads what is on it, clicks, types, waits for a " +
-      "text to appear and photographs it — without touching the browser where you are signed in to everything. Right-click " +
-      "and Chromium's own devtools open under the page: Elements, Console, Network, Application. It is Chromium, because " +
-      "the app is.",
-    shot: {
-      src: "/shots/browser.png",
-      alt: "Two pages open in the IDE's own browser, listed in the sidebar, with the address bar and the shell below",
-      width: 2160,
-      height: 1350,
-    },
-    wide: true,
-  },
-  {
-    eyebrow: "Under the page",
-    title: "Chromium's own devtools, docked.",
-    body:
-      "Right-click, Inspect, and the real front-end opens under the page — Elements on the live DOM, Console, Network, " +
-      "Application with its cookies and its storage. Not an imitation and not a second window to lose behind the others: " +
-      "it is the inspector the app already carries, drawn in the panel, next to the code that produced the page.",
-    shot: {
-      src: "/shots/devtools.png",
-      alt: "The IDE's browser showing a page, with Chromium's Elements panel and its DOM tree docked underneath",
-      width: 1518,
-      height: 1222,
-    },
-  },
-  {
-    eyebrow: "Search and replace",
-    title: "Across the project, or inside one file.",
-    body:
-      "⇧⌘F searches every file in the folder — plain text, whole word, or a regular expression with $1 in the " +
-      "replacement — and you narrow it with the usual globs. Replace one occurrence, or all of them in one press: the " +
-      "button says how many and in how many files before you touch it. ⌘F stays in the file you are reading, in the " +
-      "editor's own bar. What gets replaced is what you were shown: each passage is checked against the file again, and " +
-      "one that moved since the search is skipped rather than overwritten.",
-    shot: {
-      src: "/shots/search.png",
-      alt: "The search panel: a query, a replacement, file filters, and results grouped by file with each match highlighted",
-      width: 524,
-      height: 860,
-    },
-    narrow: true,
-    flip: true,
-  },
-  {
-    eyebrow: "Inline completion",
-    title: "Grey text, from a model you chose.",
-    body:
-      "Ghost text in the editor, from a provider you picked for that job — and it is a list of its own, because the models " +
-      "that fill in the middle of a file are not the ones that chat. It waits for a pause before asking and drops the " +
-      "request the moment you type again, so a suggestion that arrived late never lands on a cursor that moved. Off until " +
-      "you turn it on: every pause spends an account.",
-    shot: {
-      src: "/shots/completion.png",
-      alt: "The code completion providers in the desktop settings, separate from text generation",
-      width: 1480,
-      height: 620,
-    },
-    wide: true,
-  },
-  {
-    eyebrow: "Source control",
-    title: "Git, beside the canvas.",
-    body:
-      "Pull, stage, commit, push, branch, stash, tag, and a side-by-side diff on any changed file. The commit message " +
-      "writes itself when you want it to: the claude or codex CLI already signed in on this machine reads what is staged " +
-      "and proposes one line, which you edit before it goes anywhere — no key, no other bill. Conflicts get their own " +
-      "group at the top, because they are the only thing you cannot clear by clicking a plus. It drives the git on your " +
-      "machine rather than a reimplementation of it, so this panel and a terminal in the same folder cannot disagree.",
-    shot: {
-      src: "/shots/git.png",
-      alt: "The source control panel: a commit message written by the agent, and the changed files",
-      width: 524,
-      height: 660,
-    },
-    narrow: true,
-  },
-  {
-    eyebrow: "Screenshots",
-    title: "Show someone what you are looking at.",
-    body:
-      "Click the camera, then the panel you mean. The app knows where its own panels are, so the image stops on their " +
-      "edges instead of a rectangle you dragged by hand — and the selection frame disappears before the shot, so it is " +
-      "not in the picture. Then it asks what to do with it: Download keeps it on this machine, Share uploads it to your " +
-      "Zyvro account and copies a public link. That is the whole gesture behind “look at this”, whether it is the thing " +
-      "you just built or the error you cannot explain.",
-    shot: {
-      src: "/shots/share.gif",
-      alt:
-        "The whole gesture: the panels outline themselves, one is picked, the image appears in a dialog, and the link " +
-        "is copied",
-      width: 1200,
-      height: 750,
-    },
-    wide: true,
-  },
+  narrow: true,
+  flip: true,
+}
+
+// Ce que Home Assistant et un client MCP peuvent demander, par groupe. Les mots
+// sont ceux des actions elles-mêmes (Zyvro-desktop, src/shared/homeassistant.ts),
+// pas une liste rêvée.
+const REMOTE: { label: string; actions: string[] }[] = [
+  { label: "Projects", actions: ["list", "open a recent one"] },
+  { label: "Agents", actions: ["start", "resume by session id", "prompt", "read", "stop"] },
+  { label: "Browser", actions: ["open", "read", "click", "type", "scroll", "log in", "screenshot"] },
 ]
 
 function Shot({ feature, cap }: { feature: Feature; cap?: boolean }) {
@@ -195,35 +137,15 @@ function Shot({ feature, cap }: { feature: Feature; cap?: boolean }) {
         className="pointer-events-none absolute -inset-6 -z-10 rounded-[2rem] bg-primary/15 blur-[60px]"
         aria-hidden="true"
       />
-      {/* Une capture en portrait — un panneau, un dialogue — est deux fois plus
-          haute que sa colonne. Sans plafond, elle écrase la section et le texte
-          se retrouve à flotter à côté de son milieu. Coupée par le bas : le
-          haut d'un panneau est ce qui le nomme. */}
       <div
         className={cn(
           "overflow-hidden rounded-xl border border-white/[0.09] shadow-[0_24px_60px_-20px_rgba(0,0,0,0.9)] ring-1 ring-inset ring-white/[0.04]",
-          cap && "max-h-[460px]",
-          // Une capture prise dans un panneau de 260 points fait 520 pixels :
-          // étirée sur une demi-page elle repasse à une densité de 1, et le
-          // texte devient mou. Elle reste à sa taille.
+          cap && !feature.narrow && "max-h-[460px]",
           feature.narrow && "mx-auto max-w-full"
         )}
-        style={
-          feature.narrow
-            ? // Rendue à la moitié de ses pixels, donc à la densité où elle a
-              // été prise : un panneau de 260 points capturé sur un écran
-              // Retina fait 520 pixels, et l'afficher sur 520 points le ramène
-              // à une densité de 1 — c'est ce qui rendait le texte mou.
-              { width: feature.shot.width / 2 }
-            : cap
-              ? {
-                  // Le bas s'efface : une image coupée net a l'air ratée, la
-                  // même image fondue a l'air cadrée.
-                  maskImage: "linear-gradient(to bottom, black 78%, transparent 100%)",
-                  WebkitMaskImage: "linear-gradient(to bottom, black 78%, transparent 100%)",
-                }
-              : undefined
-        }
+        // Rendue à la moitié de ses pixels, donc à la densité où elle a été
+        // prise (écran Retina) : plus large, le texte devient mou.
+        style={feature.narrow ? { width: feature.shot.width / 2 } : undefined}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
@@ -232,101 +154,155 @@ function Shot({ feature, cap }: { feature: Feature; cap?: boolean }) {
           width={feature.shot.width}
           height={feature.shot.height}
           loading="lazy"
-          className={cn("block w-full", cap && "object-cover object-top")}
+          className="block w-full"
         />
       </div>
     </div>
   )
 }
 
+function Eyebrow({ children }: { children: React.ReactNode }) {
+  return <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-primary/90">{children}</p>
+}
+
+function WideSection({ feature }: { feature: Feature }) {
+  return (
+    <section className="mx-auto max-w-6xl px-6 text-center">
+      <Eyebrow>{feature.eyebrow}</Eyebrow>
+      <h2 className="mx-auto mt-4 max-w-3xl text-3xl font-semibold leading-[1.12] tracking-tight sm:text-[2.75rem]">
+        {feature.title}
+      </h2>
+      <p className="mx-auto mt-5 max-w-2xl text-[15px] leading-relaxed text-muted-foreground">{feature.body}</p>
+      <div className="mt-12">
+        <Shot feature={feature} />
+      </div>
+    </section>
+  )
+}
+
+function SplitSection({ feature, children }: { feature: Feature; children?: React.ReactNode }) {
+  return (
+    <section className="mx-auto max-w-6xl px-6">
+      <div
+        className={cn(
+          "grid items-center gap-10 lg:grid-cols-2 lg:gap-16",
+          // En pile, l'image reste sous le texte : sur un téléphone, l'ordre
+          // de lecture est le seul ordre qui existe.
+          feature.flip && "lg:[&>*:first-child]:order-2"
+        )}
+      >
+        <div>
+          <Eyebrow>{feature.eyebrow}</Eyebrow>
+          <h2 className="mt-4 text-2xl font-semibold leading-[1.15] tracking-tight sm:text-[2rem]">{feature.title}</h2>
+          <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-muted-foreground">{feature.body}</p>
+          {children}
+        </div>
+        <Shot feature={feature} cap />
+      </div>
+    </section>
+  )
+}
+
 export function FeatureSections() {
   return (
     <div className="space-y-28 py-8 sm:space-y-36">
-      {/* L'éditeur d'abord : c'est ce que le héros vient de promettre.
-          (Remis dans cet ordre le 18/09 avec la reprise du héros.)
-
-          Le canvas était en tête parce qu'il passait pour « le produit
-          lui-même ». Il ne l'est plus : quelqu'un à qui l'on vient d'annoncer
-          un éditeur et à qui l'on montre d'abord un graphe de nœuds conclut
-          qu'on lui a vendu un constructeur de workflows, et la promesse du
-          héros meurt au premier défilement. On montre la fenêtre, puis ce
-          qu'elle a en plus des autres. */}
-      <ModeShowcase />
-
-      {/* Et le canvas juste après, parce que c'est ce « en plus » : une
-          capture du canvas dit en une seconde ce qu'un paragraphe met trois
-          phrases à expliquer. */}
-      <section className="mx-auto max-w-6xl px-6 text-center">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-primary/90">The canvas</p>
-        <h2 className="mx-auto mt-4 max-w-3xl text-3xl font-semibold leading-[1.12] tracking-tight sm:text-[2.75rem]">
-          Wire the models together.
-          <br />
-          <span className="text-muted-foreground">Run it as many times as you like.</span>
-        </h2>
-        <p className="mx-auto mt-5 max-w-2xl text-[15px] leading-relaxed text-muted-foreground">
-          Text, image and vision models on one canvas, each node carrying what it produced. A workflow is a file in your
-          project — it runs from here, from the chat, from an API call, or from an agent.
-        </p>
-        <div className="mt-12">
-          <Shot
-            feature={{
-              eyebrow: "",
-              title: "",
-              body: "",
-              shot: {
-                src: "/shots/canvas.png",
-                alt: "A workflow on the canvas: two prompts and two reference images feeding an image generator, then background removal, then a preview",
-                width: 1240,
-                height: 780,
-              },
-            }}
-          />
+      {/* Les six arguments, d'un regard. Sans image : ce sont des promesses,
+          et chacune est tenue par une section plus bas ou par le dépôt. */}
+      <section className="mx-auto max-w-6xl px-6">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {ARGUMENTS.map(({ icon: Icon, title, body }) => (
+            <div
+              key={title}
+              className="rounded-xl border border-white/[0.08] bg-card p-5 transition-colors hover:border-white/15"
+            >
+              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/15 text-primary">
+                <Icon className="h-[18px] w-[18px]" />
+              </span>
+              <h3 className="mt-4 text-[15px] font-semibold">{title}</h3>
+              <p className="mt-1.5 text-[13px] leading-relaxed text-muted-foreground">{body}</p>
+            </div>
+          ))}
         </div>
       </section>
 
+      <ModeShowcase />
 
+      <WideSection feature={BROWSER} />
 
-      {FEATURES.map((f) =>
-        f.wide ? (
-          <section key={f.title} className="mx-auto max-w-6xl px-6 text-center">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-primary/90">{f.eyebrow}</p>
-            <h2 className="mx-auto mt-4 max-w-3xl text-3xl font-semibold leading-[1.12] tracking-tight sm:text-[2.75rem]">
-              {f.title}
+      {/* Le pilotage à distance n'a pas de bonne capture : ce qu'on y voit est
+          l'interface d'un autre logiciel. On montre plutôt ce qu'il permet,
+          action par action. */}
+      <section className="mx-auto max-w-6xl px-6">
+        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+          <div>
+            <Eyebrow>Remote control</Eyebrow>
+            <h2 className="mt-4 text-2xl font-semibold leading-[1.15] tracking-tight sm:text-[2rem]">
+              Ask from the couch. It runs on your computer.
             </h2>
-            <p className="mx-auto mt-5 max-w-2xl text-[15px] leading-relaxed text-muted-foreground">{f.body}</p>
-            <div className="mt-12">
-              <Shot feature={f} />
-            </div>
-          </section>
-        ) : (
-        <section key={f.title} className="mx-auto max-w-6xl px-6">
-          <div
-            className={cn(
-              "grid items-center gap-10 lg:grid-cols-2 lg:gap-16",
-              // L'image passe à droite une fois sur deux. En pile, elle reste
-              // sous le texte : sur un téléphone, l'ordre de lecture est le
-              // seul ordre qui existe.
-              f.flip && "lg:[&>*:first-child]:order-2"
-            )}
-          >
-            <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-primary/90">{f.eyebrow}</p>
-              <h2 className="mt-4 text-2xl font-semibold leading-[1.15] tracking-tight sm:text-[2rem]">{f.title}</h2>
-              <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-muted-foreground">{f.body}</p>
-              {f.link && (
-                <Link
-                  href={f.link.href}
-                  className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
-                >
-                  {f.link.label} <ArrowRight className="h-4 w-4" />
-                </Link>
-              )}
-            </div>
-            <Shot feature={f} cap />
+            <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-muted-foreground">
+              Studio connects to your Home Assistant when you decide to, over its own sign-in — its assistant can
+              then open a project, start an agent and read you what it found, even from outside the house. Every shell also
+              hands its MCP servers to any client, so another agent can drive Studio&apos;s browser the same way.
+              A permission request is never answered from afar: that stays at the keyboard.
+            </p>
           </div>
-        </section>
-        )
-      )}
+          <div className="rounded-xl border border-white/[0.09] bg-card p-6 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.9)]">
+            <div className="flex items-center gap-2 text-[12px] text-muted-foreground">
+              <MousePointerClick className="h-3.5 w-3.5" />
+              What Home Assistant and MCP clients can ask for
+            </div>
+            <div className="mt-5 space-y-5">
+              {REMOTE.map((group) => (
+                <div key={group.label}>
+                  <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                    {group.label}
+                  </div>
+                  <div className="mt-2 flex flex-wrap gap-1.5">
+                    {group.actions.map((a) => (
+                      <span
+                        key={a}
+                        className="rounded-md border border-white/[0.08] bg-white/[0.03] px-2 py-1 font-mono text-[12px] text-foreground/90"
+                      >
+                        {a}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <SplitSection feature={CAPTURE}>
+        <Link
+          href="/dashboard"
+          className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
+        >
+          Your captures <ArrowRight className="h-4 w-4" />
+        </Link>
+      </SplitSection>
+
+      {/* La fin de page reprend le premier argument, avec ses deux portes. */}
+      <section className="mx-auto max-w-3xl px-6 pb-24 text-center">
+        <Eyebrow>Open source</Eyebrow>
+        <h2 className="mx-auto mt-4 text-3xl font-semibold leading-[1.12] tracking-tight sm:text-[2.75rem]">
+          Make it yours.
+        </h2>
+        <p className="mx-auto mt-5 max-w-xl text-[15px] leading-relaxed text-muted-foreground">
+          The app, its engine and this site are public repositories. Use the build, or fork the editor and make the
+          version that fits the way you work.
+        </p>
+        <div className="mt-9 flex flex-col items-center justify-center gap-2.5 sm:flex-row sm:gap-3">
+          <Link href="/download" className={cn(PILL_PRIMARY, PILL_LARGE, "w-full sm:w-auto")}>
+            Download desktop
+          </Link>
+          <a href={SOURCE_URL} className={cn(PILL_OUTLINE, PILL_LARGE, "w-full sm:w-auto")}>
+            <GithubMark className="h-[17px] w-[17px]" />
+            Source on GitHub
+          </a>
+        </div>
+      </section>
     </div>
   )
 }
